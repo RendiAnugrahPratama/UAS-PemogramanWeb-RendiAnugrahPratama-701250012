@@ -1,4 +1,4 @@
-# UAS Pemrograman Web 2 - Sistem Pengelolaan Parkir Mobil
+# UAS Pemograman Web 2 - Sistem Pengelolaan Parkir Mobil
 
 ## Identitas
 - **Nama:** Rendi Anugrah Pratama
