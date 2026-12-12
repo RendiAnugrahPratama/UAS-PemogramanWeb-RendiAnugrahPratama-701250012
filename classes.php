@@ -31,3 +31,42 @@ class Tarif {
         return self::perJam($k->getJenis()) * $k->getDurasiJam();
     }
 }
+class Parkir {
+    private array $daftar = [];
+    private int $kapasitas;
+
+    public function __construct(int $kapasitas = 5) {
+        $this->kapasitas = $kapasitas;
+    }
+    public function getKapasitas(): int { return $this->kapasitas; }
+    public function getDaftar(): array { return $this->daftar; }
+    public function isPenuh(): bool { return count($this->daftar) >= $this->kapasitas; }
+
+    public function cari(string $plat): ?Kendaraan {
+        foreach ($this->daftar as $k) {
+            if ($k->getPlat() === strtoupper($plat)) return $k;
+        }
+        return null;
+    }
+
+    public function masuk(Kendaraan $k): string {
+        if ($this->isPenuh()) return "Parkir penuh!";
+        if ($this->cari($k->getPlat()) !== null) return "Plat sudah terdaftar!";
+        $this->daftar[] = $k;
+        return "Kendaraan " . $k->getPlat() . " berhasil masuk.";
+    }
+
+    public function keluar(string $plat): string {
+        foreach ($this->daftar as $i => $k) {
+            if ($k->getPlat() === strtoupper($plat)) {
+                $biaya = Tarif::hitung($k);
+                $durasi = $k->getDurasiJam();
+                unset($this->daftar[$i]);
+                $this->daftar = array_values($this->daftar);
+                return "Struk: {$k->getPlat()} ({$k->getJenis()}), "
+                     . "$durasi jam, total Rp " . number_format($biaya, 0, ',', '.');
+            }
+        }
+        return "Plat tidak ditemukan!";
+    }
+}
